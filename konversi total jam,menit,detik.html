@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Konversi Detik ke Jam-Menit-Detik</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f2f2f2;
+            padding: 30px;
+        }
+        .container {
+            background: white;
+            width: 300px;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.2);
+        }
+        input {
+            width: 100%;
+            padding: 10px;
+            margin-top: 10px;
+            border-radius: 5px;
+            border: 1px solid #ccc;
+        }
+        button {
+            margin-top: 15px;
+            width: 100%;
+            padding: 10px;
+            border: none;
+            background: #2c7cf0;
+            color: white;
+            font-size: 15px;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        button:hover {
+            background: #1f5ec4;
+        }
+        #hasil {
+            margin-top: 15px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h3>Konversi Detik</h3>
+
+    <label>Masukkan total detik:</label>
+    <input type="number" id="detik" placeholder="Contoh: 5440">
+
+    <button onclick="konversi()">Konversi</button>
+
+    <div id="hasil"></div>
+</div>
+
+<script>
+    function konversi() {
+        let totalDetik = parseInt(document.getElementById("detik").value);
+
+        let jam = Math.floor(totalDetik / 3600);
+        let sisa = totalDetik % 3600;
+
+        let menit = Math.floor(sisa / 60);
+        let detik = sisa % 60;
+
+        document.getElementById("hasil").innerHTML =
+            jam + " jam " + menit + " menit " + detik + " detik";
+    }
+</script>
+
+</body>
+</html>
